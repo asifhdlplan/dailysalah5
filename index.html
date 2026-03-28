@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Namaj Checklist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,255,150,0.3);
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      color: #00ffcc;
+    }
+
+    .date {
+      font-size: 14px;
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+
+    .namaz {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      transition: 0.3s;
+    }
+
+    .namaz:hover {
+      background: rgba(0,255,150,0.1);
+    }
+
+    label {
+      font-size: 18px;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.5);
+      accent-color: #00ffcc;
+    }
+
+    .progress {
+      margin-top: 20px;
+      padding: 10px;
+      background: rgba(0,255,150,0.1);
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🕌 Daily Namaj</h1>
+    <div class="date" id="date"></div>
+
+    <div class="namaz">
+      <label>Fajr</label>
+      <input type="checkbox" onchange="saveData()" id="fajr">
+    </div>
+
+    <div class="namaz">
+      <label>Dhuhr</label>
+      <input type="checkbox" onchange="saveData()" id="dhuhr">
+    </div>
+
+    <div class="namaz">
+      <label>Asr</label>
+      <input type="checkbox" onchange="saveData()" id="asr">
+    </div>
+
+    <div class="namaz">
+      <label>Maghrib</label>
+      <input type="checkbox" onchange="saveData()" id="maghrib">
+    </div>
+
+    <div class="namaz">
+      <label>Isha</label>
+      <input type="checkbox" onchange="saveData()" id="isha">
+    </div>
+
+    <div class="progress" id="progress">
+      Completed: 0 / 5
+    </div>
+
+    <div class="footer">
+      Developed by Asif
+    </div>
+  </div>
+
+<script>
+  const today = new Date().toDateString();
+  document.getElementById("date").innerText = today;
+
+  const prayers = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+
+  function saveData() {
+    let data = {};
+    prayers.forEach(p => {
+      data[p] = document.getElementById(p).checked;
+    });
+
+    localStorage.setItem(today, JSON.stringify(data));
+    updateProgress();
+  }
+
+  function loadData() {
+    let saved = JSON.parse(localStorage.getItem(today));
+    if (saved) {
+      prayers.forEach(p => {
+        document.getElementById(p).checked = saved[p];
+      });
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    let count = 0;
+    prayers.forEach(p => {
+      if (document.getElementById(p).checked) count++;
+    });
+    document.getElementById("progress").innerText =
+      `Completed: ${count} / 5`;
+  }
+
+  loadData();
+</script>
+
+</body>
+</html>
